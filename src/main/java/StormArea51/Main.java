@@ -28,6 +28,9 @@ public class Main {
                 }
                 }
             }
+
+        SquadManager manager = new SquadManager();
+        manager.demonstrateListCreations();
         }
     }
 
