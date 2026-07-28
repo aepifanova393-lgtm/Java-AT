@@ -1,0 +1,33 @@
+package StormArea51;
+
+import java.util.ArrayList;
+
+public class Main {
+
+    static void main(String[] args) {
+        ArrayList<Alien> aliens = new ArrayList<>();
+
+        Alien alien1 = new Alien("Siegfried", "Aldebaran", 4);
+        Alien alien2 = new Alien("Siegfried", "Aldebaran", 8);
+        Alien alien3 = new Alien("Khristofor", "Alpha Centauri", 4);
+        Alien alien4 = new Alien("Varfolomei", "Barsum", 4);
+        Alien alien5 = new Alien("Mstislav", "Shelezyaka", 4);
+
+        aliens.add(alien1);
+        aliens.add(alien2);
+        aliens.add(alien3);
+        aliens.add(alien4);
+        aliens.add(alien5);
+
+//        System.out.println(aliens);
+
+        for (int i = 0; i < aliens.size(); i++) {
+            for (int j = i + 1; j < aliens.size(); j++) {
+                if (aliens.get(i).equals(aliens.get(j))) {
+                    System.out.println("Duplicate is found: \n" + aliens.get(i) + " " + aliens.get(j));
+                }
+                }
+            }
+        }
+    }
+
