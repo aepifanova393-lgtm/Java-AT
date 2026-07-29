@@ -1,11 +1,11 @@
 package StormArea51;
 
 import java.util.ArrayList;
-import java.util.List;
 
 public class Main {
 
     static void main(String[] args) {
+        // часть 1
         ArrayList<Alien> aliens = new ArrayList<>();
 
         Alien alien1 = new Alien("Siegfried", "Aldebaran", 4);
@@ -30,10 +30,11 @@ public class Main {
                 }
             }
 
+        //часть 2
         SquadManager manager = new SquadManager();
         manager.demonstrateListCreations();
 
-
+        //часть 3
         ArrayList<String> squad = new ArrayList<>();
         squad.add("Brave Carl");
         squad.add("Coward Innokentiy");
@@ -43,6 +44,7 @@ public class Main {
         manager.filterOutCowards(squad);
 //        manager.filterRemoveIf(squad); - бонус через removeIf
 
+        //часть 4
         AssaultQueue queue = new AssaultQueue();
         queue.addRecruit("Batman");
         queue.addRecruit("Robin");
@@ -58,6 +60,27 @@ public class Main {
 
         System.out.println(queue);
         queue.printQueue();
+
+        //часть 5
+        ArrayList<Alien> capturedAliens = new ArrayList<>();
+        Alien capturedAliens1 = new Alien("Gromozeka", "Shelezyka", 3);
+        Alien capturedAliens2 = new Alien("Spock", "Vulcan", 9);
+        Alien capturedAliens3 = new Alien("Alf", "Melmack", 2);
+
+        capturedAliens.add(capturedAliens1);
+        capturedAliens.add(capturedAliens2);
+        capturedAliens.add(capturedAliens3);
+
+        System.out.println(capturedAliens);
+
+        MissionReport firstReport = new MissionReport("Storm Area 51", capturedAliens, 5);
+        System.out.println("Report 1: " + firstReport);
+
+        MissionReport secondReport = new MissionReport("Storm Area 51", capturedAliens, 5);
+        System.out.println("Report 2: " + secondReport);
+
+        System.out.println(firstReport == secondReport);
+        System.out.println(firstReport.equals(secondReport));
     }
     }
 
