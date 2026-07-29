@@ -1,6 +1,7 @@
 package StormArea51;
 
 import java.util.ArrayList;
+import java.util.List;
 
 public class Main {
 
@@ -19,7 +20,7 @@ public class Main {
         aliens.add(alien4);
         aliens.add(alien5);
 
-//        System.out.println(aliens);
+//        System.out.println(aliens); - просто для наглядности
 
         for (int i = 0; i < aliens.size(); i++) {
             for (int j = i + 1; j < aliens.size(); j++) {
@@ -31,6 +32,16 @@ public class Main {
 
         SquadManager manager = new SquadManager();
         manager.demonstrateListCreations();
-        }
+
+
+        ArrayList<String> squad = new ArrayList<>();
+        squad.add("Brave Carl");
+        squad.add("Coward Innokentiy");
+        squad.add("Coward Archibald");
+
+
+        manager.filterOutCowards(squad);
+//        manager.filterRemoveIf(squad); - бонус через removeIf
+    }
     }
 
