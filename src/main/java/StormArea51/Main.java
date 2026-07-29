@@ -42,6 +42,22 @@ public class Main {
 
         manager.filterOutCowards(squad);
 //        manager.filterRemoveIf(squad); - бонус через removeIf
+
+        AssaultQueue queue = new AssaultQueue();
+        queue.addRecruit("Batman");
+        queue.addRecruit("Robin");
+        queue.addRecruit("Aquaman");
+        queue.addRecruit("Wonder Woman");
+        queue.addRecruit("Flash");
+
+        System.out.println("Recruit has been removed from the front of the queue: " + queue.retreatCoward());
+        System.out.println("Recruit has been removed from the front of the queue: " + queue.retreatCoward());
+        queue.addRecruit("Joker");
+        queue.addRecruit("Harley Queen");
+        queue.addRecruit("Penguin");
+
+        System.out.println(queue);
+        queue.printQueue();
     }
     }
 
