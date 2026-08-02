@@ -21,6 +21,7 @@ public class Main {
         movies.sort(new MovieRatingComparator());
 
         System.out.println("After sort: " + movies);
+
     }
 
 
