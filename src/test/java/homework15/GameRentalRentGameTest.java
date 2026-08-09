@@ -1,15 +1,23 @@
 package homework15;
 
 import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 public class GameRentalRentGameTest {
 
+    private GameRental rental;
+    private BoardGame game;
+
+    @BeforeEach
+    public void setUp() {
+        rental = new GameRental();
+        game = new BoardGame("Munchkin", 12, 1500);
+        rental.addGame(game);
+    }
+
     @Test
     public void rentGameForEligibleCustomer() {
-        GameRental rental = new GameRental();
-        BoardGame game = new BoardGame("Munchkin", 12, 1500);
-        rental.addGame(game);
         Assertions.assertTrue(
                 rental.rentGame("Munchkin", 15),
                 "Game should be rented when customer meets age requirement"
@@ -22,9 +30,6 @@ public class GameRentalRentGameTest {
 
     @Test
     public void rentNonexistentGameThrowsException() {
-        GameRental rental = new GameRental();
-        BoardGame game = new BoardGame("Munchkin", 12, 1500);
-        rental.addGame(game);
         Assertions.assertThrows(
                 IllegalArgumentException.class,
                 () -> {rental.rentGame("Uno", 15);},
@@ -33,9 +38,6 @@ public class GameRentalRentGameTest {
 
     @Test
     public void rentGameForUnderageCustomer() {
-        GameRental rental = new GameRental();
-        BoardGame game = new BoardGame("Munchkin", 12, 1500);
-        rental.addGame(game);
         Assertions.assertFalse(
                 rental.rentGame("Munchkin", 9),
                 "Game should not be rented when customer is underage"
@@ -44,9 +46,6 @@ public class GameRentalRentGameTest {
 
     @Test
     public void rentAlreadyRentedGame() {
-        GameRental rental = new GameRental();
-        BoardGame game = new BoardGame("Munchkin", 12, 1500);
-        rental.addGame(game);
         game.setRented(true);
         Assertions.assertFalse(
                 rental.rentGame("Munchkin", 15),

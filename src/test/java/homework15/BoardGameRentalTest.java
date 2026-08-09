@@ -1,28 +1,30 @@
 package homework15;
 
 import org.junit.jupiter.api.Assertions;
-import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 
 public class BoardGameRentalTest {
 
-    @Test
-    public void canBeRentedByCustomerOfAllowedAge() {
-        String titleGame = "Munchkin";
-        int minAgeOfPlayer = 12;
-        int dailyRentalPrice = 1500;
+    private BoardGame game;
 
-        BoardGame game = new BoardGame (titleGame, minAgeOfPlayer, dailyRentalPrice);
-        Assertions.assertTrue(game.canBeRentedBy(12));
+    @BeforeEach
+    public void setUp() {
+        game = new BoardGame("Munchkin", 12, 1500);
     }
 
-    @Test
-    public void cannotBeRentedByUnderageCustomer() {
-        String titleGame = "Munchkin";
-        int minAgeOfPlayer = 12;
-        int dailyRentalPrice = 1500;
 
-        BoardGame game = new BoardGame (titleGame, minAgeOfPlayer, dailyRentalPrice);
-        Assertions.assertFalse(game.canBeRentedBy(10));
+    @ParameterizedTest
+    @CsvSource({
+            "12, true",
+            "27, true",
+            "11, false",
+            "13, true",
+            "5, false"
+    })
+    public void canBeRentedByCustomerOfAllowedAge(int age,  boolean expectedResult) {
+        boolean actualResult = game.canBeRentedBy(age);
+        Assertions.assertEquals(expectedResult, actualResult);
     }
-
 }
