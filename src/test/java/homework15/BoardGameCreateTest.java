@@ -3,10 +3,10 @@ package homework15;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
-public class TestBoardGame {
+public class BoardGameCreateTest {
 
     @Test
-    public void createValidBoardGameTest() {
+    public void createBoardGameWithValidData() {
          String titleGame = "Munchkin";
          int minAgeOfPlayer = 12;
          int dailyRentalPrice = 1500;
@@ -20,7 +20,7 @@ public class TestBoardGame {
     }
 
     @Test
-    public void createInvalidBoardGameWithNullTest() {
+    public void createBoardGameWithNullTitle() {
         String titleGame = null;
         int minAgeOfPlayer = 12;
         int dailyRentalPrice = 1500;
@@ -32,7 +32,7 @@ public class TestBoardGame {
     }
 
     @Test
-    public void createInvalidBoardGameWithEmptyTest() {
+    public void createBoardGameWithEmptyTitle() {
         String titleGame = "";
         int minAgeOfPlayer = 12;
         int dailyRentalPrice = 1500;
@@ -45,7 +45,7 @@ public class TestBoardGame {
     }
 
     @Test
-    public void createInvalidBoardGameWithLessZeroAgeTest() {
+    public void createBoardGameWithNegativeMinAge() {
         String titleGame = "Munchkin";
         int minAgeOfPlayer = -1;
         int dailyRentalPrice = 1500;
@@ -58,7 +58,7 @@ public class TestBoardGame {
     }
 
     @Test
-    public void createInvalidBoardGameWithLessZeroRentalTest() {
+    public void createBoardGameWithZeroRentalPrice() {
         String titleGame = "Munchkin";
         int minAgeOfPlayer = 12;
         int dailyRentalPrice = 0;
@@ -70,23 +70,15 @@ public class TestBoardGame {
     }
 
     @Test
-    public void canBeRentedByTest() {
+    public void createBoardGameWithNegativeRentalPrice() {
         String titleGame = "Munchkin";
         int minAgeOfPlayer = 12;
-        int dailyRentalPrice = 1500;
+        int dailyRentalPrice = -5;
 
-        BoardGame game = new BoardGame (titleGame, minAgeOfPlayer, dailyRentalPrice);
-        Assertions.assertTrue(game.canBeRentedBy(12));
-    }
-
-    @Test
-    public void canNotBeRentedByTest() {
-        String titleGame = "Munchkin";
-        int minAgeOfPlayer = 12;
-        int dailyRentalPrice = 1500;
-
-        BoardGame game = new BoardGame (titleGame, minAgeOfPlayer, dailyRentalPrice);
-        Assertions.assertFalse(game.canBeRentedBy(10));
+        Assertions.assertThrows(
+                IllegalArgumentException.class,
+                () -> { new BoardGame (titleGame, minAgeOfPlayer, dailyRentalPrice); },
+                "Daily rental price is 0");
     }
 
 }
